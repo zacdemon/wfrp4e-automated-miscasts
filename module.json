@@ -52,8 +52,8 @@
     }
   ],
   "url": "https://github.com/zacdemon/wfrp4e-automated-miscasts",
-  "manifest": "https://github.com/zacdemon/wfrp4e-automated-miscasts/releases/latest/download/module.json",
-  "download": "https://github.com/zacdemon/wfrp4e-automated-miscasts/releases/download/v1.0.0/wfrp4e-automated-miscasts.zip",
+  "manifest": "https://github.com/zacdemon/wfrp4e-automated-miscasts/releases/download/miscast-fixes-preview/module.json",
+  "download": "https://github.com/zacdemon/wfrp4e-automated-miscasts/releases/download/miscast-fixes-preview/wfrp4e-automated-miscasts.zip",
   "flags": {},
   "packs": [
     {
