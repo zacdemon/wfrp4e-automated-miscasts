@@ -1,5 +1,6 @@
 node_modules/
 dist/
 *.zip
+packs/*/LOCK
 packs/*/LOG
 packs/*/LOG.old

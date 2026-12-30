@@ -558,7 +558,7 @@ export async function rollMiscast(tableRef, { modifier = 0, showRoll = true, mes
 }
 
 /**
- * libWrapper MIXED wrapper. It always chains: for miscast keys it calls the next wrapper (and
+ * libWrapper WRAPPER (registered as "WRAPPER" in wire()). It always chains: for miscast keys it calls the next wrapper (and
  * finally the system) with `returnResult: true`, so the system does the roll itself (modifiers,
  * lookups, Item results, below-minimum cancels) and every other module's wrapper still runs.
  * Only then is the returned result turned into a miscast card.
