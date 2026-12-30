@@ -3,10 +3,13 @@
 import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
+import { fileURLToPath, pathToFileURL } from "url";
 
 let errors = 0;
 const fail = msg => { errors++; console.error("✗", msg); };
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+// fileURLToPath / pathToFileURL keep this working on Windows ("C:\..." paths, file:// imports).
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const importLocal = f => import(pathToFileURL(path.join(root, f)).href);
 const rd = f => fs.readFileSync(path.join(root, f), "utf8");
 
 for (const f of ["module.json", "lang/en.json", "package.json"]) {
@@ -23,7 +26,7 @@ const used = new Set();
 for (const f of scripts) for (const m of rd(`scripts/${f}`).matchAll(/["'`](WFAM\.[A-Za-z0-9_.]+?)["'`]/g)) used.add(m[1]);
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-const data = await import(path.join(root, "scripts/miscast-data.mjs"));
+const data = await importLocal("scripts/miscast-data.mjs");
 const i18n = k => { used.add(k); return k; };
 const compile = (where, src) => { try { new AsyncFunction("args", src); } catch (e) { fail(`${where}: ${e.message}`); } };
 let effects = 0;
@@ -51,7 +54,7 @@ for (const [source, table] of Object.entries(data.MODULE_PATCHES ?? {})) {
   }
 }
 // Lore colours: valid hex, and the "no Lore" colours are not used by any Lore.
-const lore = await import(path.join(root, "scripts/miscast-lore.mjs"));
+const lore = await importLocal("scripts/miscast-lore.mjs");
 for (const [k, a] of Object.entries(lore.LORE_ATTRIBUTES)) if (a.note) used.add(a.note); else if (!a.auto) fail(`lore attribute ${k}: neither auto nor note`);
 const isHex = h => /^#[0-9a-f]{6}$/i.test(h);
 const loreHex = new Set();

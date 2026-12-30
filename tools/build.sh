@@ -1,10 +1,10 @@
 #!/bin/bash
-# Build the release zip into /workspace/out/miscasts (or $1).
+# Build the release zip into ./dist (git-ignored), or $1.
 set -e
 cd "$(dirname "$0")/.."
 # Compile the compendium packs from src/packs (needs `npm install` once).
 [ -d node_modules/@foundryvtt/foundryvtt-cli ] && node tools/packs.mjs compile >/dev/null
-OUT=${1:-/workspace/out/miscasts}
+OUT=${1:-dist}
 python3 - "$OUT" <<'P'
 import json, os, sys, zipfile
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
